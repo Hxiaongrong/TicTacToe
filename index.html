@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>井字棋 - 限制3子</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h1>🎮 井字棋</h1>
+    <p class="subtitle">每方最多3子，放第4子时最早的子会消失！</p>
+
+    <div class="mode-selector">
+        <button class="mode-btn active" data-mode="pvp">👥 双人对战</button>
+        <button class="mode-btn" data-mode="pve">🤖 人机对战</button>
+    </div>
+
+    <div class="difficulty-selector hidden" id="diffSelector">
+        <button class="diff-btn" data-difficulty="easy">😊 简单</button>
+        <button class="diff-btn" data-difficulty="medium">🤔 中等</button>
+        <button class="diff-btn active" data-difficulty="hard">🧠 困难</button>
+    </div>
+
+    <div class="info-bar">
+        <div class="player-info active" id="info-x">
+            ❌ <span id="label-x">玩家1</span>: <span id="count-x">0</span>/3
+        </div>
+        <div class="player-info" id="info-o">
+            ⭕ <span id="label-o">玩家2</span>: <span id="count-o">0</span>/3
+        </div>
+    </div>
+
+    <div class="status" id="status">轮到 ❌ 下棋</div>
+
+    <div class="board" id="board"></div>
+
+    <button class="btn" id="resetBtn">🔄 重新开始</button>
+
+    <div class="scoreboard">
+        <span>❌ 胜: <strong id="score-x">0</strong></span>
+        <span>⭕ 胜: <strong id="score-o">0</strong></span>
+        <span>平局: <strong id="score-d">0</strong></span>
+    </div>
+
+    <div class="rules">
+        💡 每方场上最多3个棋子，放第4子时最早放的子自动消失（半透明 = 即将消失）。<br>
+        三子连线即获胜！困难模式AI使用Minimax算法，极难战胜哦~ 🏆
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+</html>
